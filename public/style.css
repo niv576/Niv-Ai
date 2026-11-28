@@ -1,0 +1,66 @@
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #212121;
+  color: white;
+  direction: rtl;
+}
+
+.app {
+  max-width: 900px;
+  margin: auto;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+header {
+  padding: 20px;
+  border-bottom: 1px solid #444;
+}
+
+header h2 {
+  margin: 0;
+  color: #10a37f;
+}
+
+main {
+  flex: 1;
+  padding: 30px 20px;
+  text-align: center;
+}
+
+#chatForm {
+  display: flex;
+  gap: 10px;
+  padding: 20px;
+  background: #303030;
+  border-radius: 20px;
+  margin: 15px;
+}
+
+textarea {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: white;
+  resize: none;
+  font-size: 16px;
+  outline: none;
+  min-height: 45px;
+}
+
+button {
+  background: #10a37f;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 12px 20px;
+  font-size: 16px;
+  cursor: pointer;
+}
