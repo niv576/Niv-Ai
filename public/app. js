@@ -1,0 +1,57 @@
+
+const form = document.getElementById("chatForm");
+const input = document.getElementById("messageInput");
+const messages = document.getElementById("messages");
+
+const history = [];
+
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const text = input.value.trim();
+  if (!text) return;
+
+  const userMessage = document.createElement("p");
+  userMessage.textContent = "אתה: " + text;
+  messages.appendChild(userMessage);
+
+  history.push({
+    role: "user",
+    content: text
+  });
+
+  input.value = "";
+
+  const loading = document.createElement("p");
+  loading.textContent = "Niv AI חושב...";
+  messages.appendChild(loading);
+
+  try {
+    const response = await fetch("/api/chat", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        messages: history
+      })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || "שגיאה");
+    }
+
+    loading.textContent = "Niv AI: " + data.reply;
+
+    history.push({
+      role: "assistant",
+      content: data.reply
+    });
+
+  } catch (error) {
+    loading.textContent = "שגיאה בחיבור לשרת. נסה שוב.";
+    console.error(error);
+  }
+});
